@@ -37,3 +37,12 @@ df_clean = df.drop(columns=redundant_cols)
 df_clean['Attrition_Numeric'] = df_clean['Attrition'].apply(lambda x: 1 if x == 'Yes' else 0)
 
 print(f"Data Cleaned. Retained {df_clean.shape[0]} rows and {df_clean.shape[1]} actionable variables.")
+# Grouping data by attrition to isolate the differences in work-life and financial metrics
+metrics_summary = df_clean.groupby('Attrition').agg({
+    'MonthlyIncome': 'median',
+    'DistanceFromHome': 'mean',
+    'YearsSinceLastPromotion': 'mean',
+    'TotalWorkingYears': 'median'
+}).reset_index()
+
+print(metrics_summary)
